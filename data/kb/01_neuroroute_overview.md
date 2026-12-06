@@ -1,0 +1,2 @@
+# NeuroRoute Overview
+NeuroRoute is a self-optimizing AI inference architecture that routes each query through a dynamic execution graph. Its default confidence threshold for accepting an answer without escalation is 0.72.

@@ -1,0 +1,62 @@
+profile: mock  # mock | gemini | groq | openai | ollama | hybrid_cloud
+cache_dir: .cache/llm
+use_cache: true
+
+profiles:
+  mock:
+    small: {provider: mock, model: mock-small-v2}
+    medium: {provider: mock, model: mock-medium-v2}
+    large: {provider: mock, model: mock-large-v2}
+    verifier: {provider: mock, model: mock-verifier-v2}
+    vision: {provider: mock, model: mock-vision-v2}
+  gemini:
+    small: {provider: gemini, model: gemini-3.5-flash-lite}
+    medium: {provider: gemini, model: gemini-3.7-flash}
+    large: {provider: gemini, model: gemini-3.8-flash}
+    verifier: {provider: gemini, model: gemini-3.7-flash}
+    vision: {provider: gemini, model: gemini-3.7-flash}
+  groq:
+    small: {provider: groq, model: qwen/qwen3.8-27b}
+    medium: {provider: groq, model: openai/gpt-oss-20b}
+    large: {provider: groq, model: openai/gpt-oss-120b}
+    verifier: {provider: groq, model: qwen/qwen3.8-27b}
+    vision: {provider: gemini, model: gemini-3.7-flash}
+  hybrid_cloud:
+    # Cross-provider & cross-family routing: Groq Qwen3.8-27B (Tier 1) -> GPT-OSS-20B (Tier 2) -> GPT-OSS-120B + Qwen3.8-27B cross-family verifier (Tier 3) + Gemini 3.7 Flash (Vision)
+    small: {provider: groq, model: qwen/qwen3.8-27b}
+    medium: {provider: groq, model: openai/gpt-oss-20b}
+    large: {provider: groq, model: openai/gpt-oss-120b}
+    verifier: {provider: groq, model: qwen/qwen3.8-27b}
+    vision: {provider: gemini, model: gemini-3.7-flash}
+  openai:
+    small: {provider: openai, model: gpt-4o-mini}
+    medium: {provider: openai, model: gpt-4o-mini}
+    large: {provider: openai, model: gpt-4o}
+    verifier: {provider: openai, model: gpt-4o}
+    vision: {provider: openai, model: gpt-4o}
+  ollama:
+    small: {provider: ollama, model: llama3.2:3b}
+    medium: {provider: ollama, model: qwen2.5:7b}
+    large: {provider: ollama, model: qwen2.5:14b}
+    verifier: {provider: ollama, model: qwen2.5:7b}
+    vision: {provider: ollama, model: llava:7b}
+
+pricing_per_1k:
+  small: {input: 0.00010, output: 0.00020, base_latency_ms: 115.0}
+  medium: {input: 0.00015, output: 0.00060, base_latency_ms: 420.0}
+  large: {input: 0.00100, output: 0.00400, base_latency_ms: 1350.0}
+  verifier: {input: 0.00059, output: 0.00079, base_latency_ms: 480.0}
+  vision: {input: 0.00015, output: 0.00060, base_latency_ms: 550.0}
+
+routing:
+  confidence_threshold: 0.72
+  default_budget_usd: 0.02
+  default_budget_ms: 15000.0
+  default_max_steps: 7
+  self_consistency_samples: 2
+
+retrieval:
+  kb_dir: data/kb
+  top_k: 3
+  min_score: 0.18
+  dense_model: sentence-transformers/all-MiniLM-L6-v2

@@ -1,0 +1,7 @@
+system,n_queries,accuracy,avg_cost_usd,avg_latency_ms,p95_latency_ms,avg_tokens,escalation_rate
+B1: Fixed Small,64,0.625,2e-05,859.62,1071.23,137.5,0.0
+B2: Fixed Large,64,0.6719,0.000732,1382.99,1797.14,283.4,0.0
+B3: Fixed Large + Verify,64,0.8906,0.001181,2001.09,2870.41,892.1,0.0
+NeuroRoute (Rule),64,0.9375,0.000565,1753.29,5352.35,577.6,0.1406
+NeuroRoute (LogReg),64,0.9375,0.000567,1538.97,2956.57,563.0,0.0625
+NeuroRoute (GBDT),64,0.9219,0.000551,1583.74,3870.76,581.9,0.0781

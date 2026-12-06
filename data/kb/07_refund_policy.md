@@ -1,0 +1,2 @@
+# Refund and Billing Policy
+Annual subscriptions are eligible for a full refund within 14 days of purchase if fewer than 100,000 tokens were consumed. Monthly plans can be canceled anytime before the next billing cycle.

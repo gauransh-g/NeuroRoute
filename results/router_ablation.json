@@ -1,0 +1,22 @@
+[
+  {
+    "router": "Rule Baseline",
+    "tier_accuracy": 0.75,
+    "tier_macro_f1": 0.7425
+  },
+  {
+    "router": "LOGREG",
+    "tier_accuracy": 0.9531,
+    "tier_macro_f1": 0.955
+  },
+  {
+    "router": "GBDT",
+    "tier_accuracy": 0.9219,
+    "tier_macro_f1": 0.9199
+  },
+  {
+    "router": "MLP",
+    "tier_accuracy": 0.9844,
+    "tier_macro_f1": 0.9846
+  }
+]

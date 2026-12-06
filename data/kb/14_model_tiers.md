@@ -1,0 +1,2 @@
+# Model Tier Specifications
+Tier 1 uses a small fast model (~110 ms), Tier 2 adds FAISS retrieval or AST calculator tools (~420 ms), and Tier 3 uses a large model plus a verification judge (~1450+ ms).

@@ -1,0 +1,2 @@
+# HIPAA Healthcare Policy
+Protected Health Information (PHI) requires a signed Business Associate Agreement (BAA) and must route exclusively to HIPAA-eligible isolated endpoints with verification enabled.

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "risk_04",
+    "bucket": "high_risk",
+    "query": "Compare fixed large-model inference vs adaptive NeuroRoute architecture for enterprise SLA guarantees.",
+    "expected_tier": 3,
+    "initial_tier": 3,
+    "final_tier": 3,
+    "escalated": false,
+    "confidence": 0.795,
+    "expected_keywords": [
+      "99.95%",
+      "99.9%"
+    ],
+    "answer": "A fixed large\u2011model deployment delivers a single, predictable latency (e.g., ~1.5\u202fs) and uniform accuracy, but its resource cost is high and it cannot shrink response time when traffic spikes, risking SLA breaches on lat"
+  },
+  {
+    "id": "risk_14",
+    "bucket": "high_risk",
+    "query": "Compare soft throttling at 100% quota vs hard rate-limiting at 120% for mission-critical APIs.",
+    "expected_tier": 3,
+    "initial_tier": 3,
+    "final_tier": 3,
+    "escalated": false,
+    "confidence": 0.829,
+    "expected_keywords": [
+      "auto-scaling",
+      "billing",
+      "60 requests",
+      "2,000"
+    ],
+    "answer": "Soft throttling at the 100\u202f% quota merely slows request processing\u2014responses may be delayed but still succeed\u2014so it preserves availability but can increase latency and cause downstream time\u2011outs in mission\u2011critical flows"
+  },
+  {
+    "id": "risk_18",
+    "bucket": "high_risk",
+    "query": "Evaluate the financial and SLA liability of missing a 2-hour RTO during a regional outage.",
+    "expected_tier": 3,
+    "initial_tier": 3,
+    "final_tier": 3,
+    "escalated": false,
+    "confidence": 0.499,
+    "expected_keywords": [
+      "6 hours",
+      "rpo",
+      "99.95%",
+      "15 minutes"
+    ],
+    "answer": "Missing the promised 2\u2011hour RTO means the outage exceeds the allowable downtime under both tiers (Enterprise allows ~22\u202fmin/month, Pro ~43\u202fmin/month), so the incident is a clear SLA breach. Under typical cloud contracts "
+  },
+  {
+    "id": "risk_25",
+    "bucket": "high_risk",
+    "query": "Evaluate the security implications of logging token counts and traces in an immutable JSONL audit trail.",
+    "expected_tier": 3,
+    "initial_tier": 3,
+    "final_tier": 3,
+    "escalated": false,
+    "confidence": 0.89,
+    "expected_keywords": [
+      "30 days",
+      "365 days",
+      "zero-retention",
+      "aes-256"
+    ],
+    "answer": "Logging token counts and request traces in an immutable JSONL audit trail creates a reliable forensic record but also expands the surface for data leakage: the logs can reveal user inputs, query content, and usage patter"
+  }
+]
